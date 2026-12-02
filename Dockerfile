@@ -18,6 +18,7 @@ RUN apk add git --no-cache
 # Prepare build deps ( ignore postinstall scripts for now )
 COPY package.json ./
 COPY pnpm-workspace.yaml ./
+COPY patches ./patches/
 COPY pnpm-lock.yaml ./
 RUN pnpm i --frozen-lockfile --ignore-scripts
 
@@ -29,8 +30,14 @@ RUN pnpm nuxt prepare
 RUN pnpm i --frozen-lockfile
 
 # Build
+<<<<<<< HEAD
 ENV NUXT_PUBLIC_DEFAULT_SERVER="floofy.tech"
 RUN pnpm build
+||||||| eddb388d
+RUN pnpm build
+=======
+RUN NODE_OPTIONS="--max-old-space-size=6144" pnpm build
+>>>>>>> dd8bd81de35e71682bf02b151fa4b5f16c2ba4d5
 
 FROM base AS runner
 

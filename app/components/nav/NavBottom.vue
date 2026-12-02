@@ -4,6 +4,7 @@ import type { NavButtonName } from '../../composables/settings'
 
 import {
   NavButtonBookmark,
+  NavButtonCollection,
   NavButtonCompose,
   NavButtonExplore,
   NavButtonFavorite,
@@ -39,6 +40,7 @@ const navButtons: NavButton[] = [
   { name: 'local', component: NavButtonLocal },
   { name: 'federated', component: NavButtonFederated },
   { name: 'list', component: NavButtonList },
+  { name: 'collection', component: NavButtonCollection },
   { name: 'hashtag', component: NavButtonHashtag },
   { name: 'moreMenu', component: NavButtonMoreMenu },
 ]
@@ -61,6 +63,6 @@ const moreMenuVisible = ref(false)
     of-y-scroll scrollbar-hide overscroll-none
     class="after-content-empty after:(h-[calc(100%+0.5px)] w-0.1px pointer-events-none)"
   >
-    <Component :is="navButton!.component" v-for="navButton in selectedNavButtons" :key="navButton!.name" :active-class="moreMenuVisible ? '' : 'text-primary'" />
+    <component :is="navButton!.component" v-for="navButton in selectedNavButtons" :key="navButton!.name" :active-class="moreMenuVisible ? '' : 'text-primary'" />
   </nav>
 </template>
