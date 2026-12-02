@@ -100,6 +100,11 @@ const locales: LocaleObjectData[] = [
     },
   } satisfies LocaleObjectData,
   {
+    code: 'eo',
+    file: 'eo.json',
+    name: 'Esperanto',
+  },
+  {
     code: 'fa-IR',
     file: 'fa-IR.json',
     name: 'فارسی',
@@ -107,6 +112,21 @@ const locales: LocaleObjectData[] = [
     pluralRule: (choice: number) => {
       const name = new Intl.PluralRules('fa-IR').select(choice)
       return { zero: 0, one: 1, two: 2, few: 3, many: 4, other: 5 }[name]
+    },
+  } satisfies LocaleObjectData,
+  {
+    code: 'he',
+    file: 'he.json',
+    name: 'עברית',
+    dir: 'rtl',
+    pluralRule: (choice: number) => {
+      if (choice === 0)
+        return 0
+
+      if (choice === 1)
+        return 1
+
+      return 2
     },
   } satisfies LocaleObjectData,
   {
